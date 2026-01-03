@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecurePass - Gerador de Senhas</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="fundo-animado"></div>
+
+  <main class="conteiner">
+    <header class="cabecalho">
+      <div class="envolto-icone">
+        <span class="icone-cadeado">🔐</span>
+      </div>
+      <h1>SecurePass</h1>
+      <p class="subtitle">Segurança máxima em um clique.</p>
+    </header>
+
+    <div class="painel-card">
+      <div class="caixa-senha">
+        <input id="password" readonly placeholder="Sua senha segura..." />
+        <button id="copy" title="Copiar senha">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M8 4V16C8 17.1046 8.89543 18 10 18H18C19.1046 18 20 17.1046 20 16V7.258C20 6.19713 19.5786 5.17971 18.8284 4.42951L16.5705 2.17157C15.8203 1.42143 14.8029 1 13.742 1H10C8.89543 1 8 1.89543 8 3V4Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M16 18V20C16 21.1046 15.1046 22 14 22H6C4.89543 22 4 21.1046 4 20V8C4 6.89543 4.89543 6 6 6H8"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grupo-controle">
+        <div class="linha-rotulo">
+          <label for="length">Comprimento</label>
+          <span id="lengthValue" class="emblema-tamanho">16</span>
+        </div>
+        <input type="range" id="length" min="6" max="32" value="16" />
+      </div>
+
+      <div class="grade-opcoes">
+        <label class="conteiner-checkbox">
+          <input type="checkbox" id="upper" checked />
+          <span class="marca-selecao"></span>
+          Maiúsculas (A-Z)
+        </label>
+        <label class="conteiner-checkbox">
+          <input type="checkbox" id="lower" checked />
+          <span class="marca-selecao"></span>
+          Minúsculas (a-z)
+        </label>
+        <label class="conteiner-checkbox">
+          <input type="checkbox" id="numbers" checked />
+          <span class="marca-selecao"></span>
+          Números (0-9)
+        </label>
+        <label class="conteiner-checkbox">
+          <input type="checkbox" id="symbols" checked />
+          <span class="marca-selecao"></span>
+          Símbolos (!@#)
+        </label>
+      </div>
+
+      <button id="generate" class="botao-gerar">
+        <span>Gerar Senha Segura</span>
+        <div class="brilho-botao"></div>
+      </button>
+
+      <div class="secao-forca">
+        <div class="rotulo-forca">Força da senha</div>
+        <div class="fundo-barra-forca">
+          <div id="strength-bar"></div>
+        </div>
+        <p id="crack-time" class="tempo-estimado">Tempo estimado para quebrar</p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,352 @@
+:root {
+  --bg-body: #ffffff;
+  --bg-card: #f8f9fa;
+  --primary: #4facfe;
+  --secondary-btn: #a6c1ee;
+  /* Pastel Blue */
+  --secondary-btn-hover: #8eb0e6;
+  --text-main: #333333;
+  --text-muted: #666666;
+  --border-light: #e1e4e8;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --gradient-btn: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Animation - Subtle for Light Mode */
+.fundo-animado {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(circle at 10% 10%, rgba(79, 172, 254, 0.05), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(0, 242, 254, 0.05), transparent 40%);
+}
+
+.conteiner {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  z-index: 1;
+}
+
+/* Header */
+.cabecalho {
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.envolto-icone {
+  display: inline-block;
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Card */
+.painel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+/* Password Box */
+.caixa-senha {
+  position: relative;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.caixa-senha input {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid var(--border-light);
+  border-radius: 16px;
+  padding: 16px 50px 16px 20px;
+  font-size: 1.1rem;
+  color: #333;
+  font-family: 'Monaco', monospace;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.caixa-senha input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.1);
+}
+
+.caixa-senha button {
+  position: absolute;
+  right: 10px;
+  background: var(--secondary-btn);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.caixa-senha button:hover {
+  background: var(--secondary-btn-hover);
+  transform: scale(1.05);
+}
+
+/* Controls */
+.grupo-controle {
+  margin-bottom: 1.5rem;
+}
+
+.linha-rotulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.emblema-tamanho {
+  background: var(--primary);
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #dfe6e9;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Options Grid */
+.grade-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.conteiner-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.conteiner-checkbox input {
+  display: none;
+}
+
+.marca-selecao {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #bdc3c7;
+  border-radius: 6px;
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  position: relative;
+  background: #fff;
+}
+
+.conteiner-checkbox:hover .marca-selecao {
+  border-color: var(--primary);
+}
+
+.conteiner-checkbox input:checked~.marca-selecao {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.conteiner-checkbox input:checked~.marca-selecao::after {
+  content: '✔';
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Generate Button */
+.botao-gerar {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 16px;
+  background: var(--gradient-btn);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+}
+
+.botao-gerar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 172, 254, 0.5);
+}
+
+.botao-gerar:active {
+  transform: translateY(0);
+}
+
+.brilho-botao {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+  transform: scale(0);
+  transition: transform 0.6s;
+}
+
+.botao-gerar:active .brilho-botao {
+  transform: scale(1);
+  transition: 0s;
+}
+
+/* Strength Section */
+.secao-forca {
+  margin-top: 1.5rem;
+}
+
+.rotulo-forca {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.fundo-barra-forca {
+  height: 8px;
+  background: #dfe6e9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#strength-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #1dd1a1);
+  transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tempo-estimado {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 10px;
+  height: 20px;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
